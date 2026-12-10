@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <title>Ruleta · Casino Royale</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="casino">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Ruleta Royale, inicio">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>ROYALE <small>CASINO</small></span>
+        </a>
+        <div class="table-status"><span class="live-dot"></span> MESA EUROPEA <span class="status-divider">·</span> LÍMITE ABIERTO</div>
+        <div class="balance-box">
+          <span>Tu saldo</span>
+          <strong id="balance">$1.000</strong>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">MESA EUROPEA · UN SOLO CERO</p>
+          <h1>La <em>ruleta</em></h1>
+        </div>
+        <figure class="luck-mascot">
+          <img src="assets/mascota-ruleta.png" alt="Personaje ilustrado con los números 6 y 7">
+          <figcaption>AMULETO DE LA SUERTE</figcaption>
+        </figure>
+      </section>
+
+      <section class="game-layout" aria-label="Mesa de ruleta">
+        <aside class="wheel-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">EL GIRO</p>
+              <h2>Ruleta</h2>
+            </div>
+            <span class="european-tag">EUROPEA · 0</span>
+          </div>
+          <div class="wheel-stage">
+            <div class="wheel-shadow"></div>
+            <div class="wheel" id="wheel" aria-label="Ruleta europea">
+              <div class="wheel-rim"></div>
+              <div class="wheel-track"></div>
+              <div class="wheel-numbers" id="wheelNumbers" aria-hidden="true"></div>
+              <div class="wheel-hub"><span>R</span><small>ROYALE</small></div>
+              <div class="wheel-ball" id="wheelBall"></div>
+            </div>
+            <div class="wheel-pointer" aria-hidden="true"></div>
+          </div>
+          <div class="result-card" id="resultCard" aria-live="polite">
+            <div class="result-number green" id="resultNumber">—</div>
+            <div class="result-copy">
+              <span id="resultLabel">ESPERANDO EL GIRO</span>
+              <strong id="resultDetail">Haz tus apuestas</strong>
+            </div>
+          </div>
+          <button class="spin-button" id="spinButton" type="button" disabled>
+            <span class="spin-icon" aria-hidden="true">↻</span>
+            <span id="spinLabel">GIRAR RULETA</span>
+            <span class="spin-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="spin-hint" id="spinHint">Coloca una apuesta para habilitar el giro</p>
+        </aside>
+
+        <section class="table-panel">
+          <div class="table-heading">
+            <div>
+              <p class="eyebrow">HAZ TU JUGADA</p>
+              <h2>Paño de apuestas</h2>
+            </div>
+            <button class="clear-button" id="clearBets" type="button" disabled>Limpiar apuestas</button>
+          </div>
+
+          <div class="betting-controls">
+            <div class="control-group">
+              <span class="control-label">Valor de ficha</span>
+              <div class="chip-picker" id="chipPicker" role="group" aria-label="Selecciona el valor de ficha">
+                <button class="chip-option selected" type="button" data-value="10" aria-pressed="true"><i class="chip chip-small"></i><span>$10</span></button>
+                <button class="chip-option" type="button" data-value="25" aria-pressed="false"><i class="chip chip-blue"></i><span>$25</span></button>
+                <button class="chip-option" type="button" data-value="50" aria-pressed="false"><i class="chip chip-purple"></i><span>$50</span></button>
+                <button class="chip-option" type="button" data-value="100" aria-pressed="false"><i class="chip chip-gold"></i><span>$100</span></button>
+              </div>
+            </div>
+            <div class="control-group inside-control">
+              <label class="control-label" for="insideType">Apuesta dentro del paño</label>
+              <div class="inside-select-wrap">
+                <select id="insideType">
+                  <option value="straight">Pleno · 1 número · 35 a 1</option>
+                  <option value="split">Medio-pleno · 2 contiguos · 17 a 1</option>
+                  <option value="street">Calle · 3 en hilera · 11 a 1</option>
+                  <option value="corner">Cuadro · 4 contiguos · 8 a 1</option>
+                  <option value="line">Línea · 6 contiguos · 5 a 1</option>
+                </select>
+                <span aria-hidden="true">⌄</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <div class="number-board" id="numberBoard" aria-label="Tablero de números">
+              <button class="number-cell zero-cell" type="button" data-number="0" aria-label="Número 0, verde">0</button>
+            </div>
+          </div>
+
+          <div class="selection-row">
+            <div class="selection-message" id="selectionMessage" aria-live="polite">Elige una apuesta y selecciona sus números en el paño.</div>
+            <button class="add-bet-button" id="addInsideBet" type="button" disabled>Añadir apuesta <span aria-hidden="true">+</span></button>
+          </div>
+
+          <div class="outside-section">
+            <div class="section-label"><span>CHANCES</span><i></i><small>APUESTAS EXTERIORES</small></div>
+            <div class="outside-grid">
+              <button class="outside-bet" type="button" data-outside="low"><span>1 — 18</span><small>MENOR · 1 A 1</small></button>
+              <button class="outside-bet" type="button" data-outside="even"><span>PAR</span><small>1 A 1</small></button>
+              <button class="outside-bet red-bet" type="button" data-outside="red"><span>ROJO</span><small>1 A 1</small></button>
+              <button class="outside-bet black-bet" type="button" data-outside="black"><span>NEGRO</span><small>1 A 1</small></button>
+              <button class="outside-bet" type="button" data-outside="odd"><span>IMPAR</span><small>1 A 1</small></button>
+              <button class="outside-bet" type="button" data-outside="high"><span>19 — 36</span><small>MAYOR · 1 A 1</small></button>
+            </div>
+          </div>
+
+          <section class="bet-slip" aria-label="Tus apuestas">
+            <div class="slip-heading"><h3>Tus apuestas <span id="betCount">0</span></h3><span id="totalStake">Total: $0</span></div>
+            <div class="empty-slip" id="emptySlip"><span aria-hidden="true">♧</span> Tus fichas aparecerán aquí</div>
+            <ul class="bet-list" id="betList"></ul>
+          </section>
+        </section>
+      </section>
+      <footer class="footer"><span>RULETA EUROPEA · UN SOLO CERO</span><span>JUEGA CON RESPONSABILIDAD</span></footer>
+    </main>
+  </body>
+</html>
